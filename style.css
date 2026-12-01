@@ -5,3 +5,4 @@
 .paper-hit.unverified{background:rgba(220,38,38,.14);border:1px solid #c55b5b}.swatch.unverified,.form-row.unverified,.item.unverified{background:#fde8e8;border-color:#d58c8c}.swatch.record{background:#eaf2f8}.review-source{background:#f4f7fa;border:1px solid #cbd9e4;padding:12px;border-radius:8px;margin:14px 0}.review-source h3{margin:0 0 8px}.review-source ul{padding-left:22px;font-size:13px}.review-source li{margin:5px 0}
 
 .decision-v5{background:#e9f2f8;color:#16344a;border:1px solid #b8d2e4;border-radius:10px;padding:12px;margin:12px 0;overflow-wrap:anywhere}.decision-v5 h3{margin:0 0 8px;font-size:1rem}.decision-v5 p{margin:6px 0}.decision-v5 a{color:#135b91}.decision-v5 .muted{color:#435e72}
+.decision-v5 p{white-space:pre-line;overflow-wrap:anywhere}.fields .field{min-width:0}.fields input,.fields select{min-width:0;max-width:100%;box-sizing:border-box}
