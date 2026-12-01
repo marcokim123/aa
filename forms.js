@@ -48,7 +48,7 @@ entry('f4-manager','10.1','해양오염방지관리인 임명여부',['manager']
 entry('f4-appointment','10.2','임명장 비치여부',['manager'],'Certificate of Appointment, 임명증빙서류','선박에 임명증빙서류 비치 여부와 임명자 정보 확인.'),
 entry('f4-training','10.3','교육이수여부',['manager'],'교육이수증, 교육대상·이수일 기록','교육 대상 및 법정 교육 이수 여부 확인. 교육 관련 별도 벌칙은 검증 필요.','review'),
 entry('f4-deputy','10.3','대리자 임명여부',['manager'],'대리자 지정 기록 및 선원명부','대리자 지정이 필요한 상황과 지정 여부 확인. 원본에 10.3이 중복 기재되어 있음.','review'),
-entry('f4-response','11.1','방제선등 배치 또는 대행자 지정여부',['response'],'방제선 배치 증빙, 위탁·공동배치 계약서','배치 의무 대상, 배치·위탁의 유효성, 실제 방제 가능 여부 확인.','review'),
+entry('f4-response','11.1','방제선등 배치 또는 대행자 지정여부',['response'],'방제선 배치 증빙, 위탁·공동배치 계약서','제67조 대상 톤수 및 제54조 배치해역을 먼저 확인. 공동배치 목록·제원 또는 위탁자/수탁자 성명·상호, 수탁기간, 통신방법을 증거서류에서 확인.','response'),
 entry('f4-material','11.2','방제자재ㆍ약제 적정량 비치여부',['material'],'방제자재·약제 비치 목록, 실물, 재고 및 유효기간 자료','의무 대상, 종류·수량·보관 위치, 사용 가능 상태 확인.','review'),
 entry('f4-sopep','11.3','SOPEP 비치여부',['sopep'],'Shipboard Oil Pollution Emergency Plan (SOPEP)','검인 및 변경검인, 비상연락망, 선박에 비치 여부 확인.'),
 entry('f4-drill','11.4','SOPEP 교육훈련 실시여부',['sopep'],'SOPEP, 훈련일지 및 교육 기록','계획에 따른 훈련 내용·일시·참여자 확인. 훈련 미실시가 곧 독립 과태료인 것으로 보지 않음.','review'),
@@ -58,7 +58,18 @@ entry('f4-insurance','14.1 / 14.2','오염보험가입사항 (보험회사명·�
 {...existing5['f5-other'],id:'f4-other',num:'15'},{...existing5['f5-violation'],id:'f4-violation',num:'16.1'},{...existing5['f5-guide'],id:'f4-guide',num:'16.2'}];
 // Only source-confirmed general provisions; do not invent penalties or automatic thresholds.
 LINKS.response='https://www.law.go.kr/법령/해양환경관리법/제67조';LINKS.material='https://www.law.go.kr/법령/해양환경관리법/제66조';LINKS.insurance='https://www.law.go.kr/법령/유류오염손해배상보장법/제47조';
-const additionalRules=[{id:'response',title:'방제선등 배치·위탁',en:'Oil spill response vessel / arrangement',basis:'해양환경관리법 제67조 · 하위법령',source:'response',condition:'배치의무자 및 선박별 적용 기준은 하위법령 확인 필요',check:'배치·위탁·공동배치 증빙 및 실효성 확인.',pen:[]},{id:'material',title:'방제자재·약제 비치',en:'Oil spill response materials and chemicals',basis:'해양환경관리법 제66조 · 시행규칙',source:'material',condition:'선박별 종류·수량·비치방법 및 간주 규정 확인 필요',check:'비치 목록과 실물, 보관상태 확인.',pen:[]},{id:'insurance',title:'유류오염 손해배상 보장계약',en:'Oil pollution liability insurance certificate',basis:'유류오염손해배상 보장법 제14조·제47조 등',source:'insurance',condition:'유조선과 일반선박의 별도 기준, 국적·항해 및 예외 검토',check:'계약·증명서의 유효성 및 보장범위 확인.',pen:[]}];
+const additionalRules=[{id:'response',title:'방제선등 배치·위탁',en:'Oil spill response vessel / arrangement',basis:'해양환경관리법 제67조 · 시행령 제51조 및 별표 8 · 선박오염방지규칙 제54조',source:'response',condition:'유조선 500 GT 이상 또는 유조선 외 선박 10,000 GT 이상. 규칙 제54조의 교통안전 특정해역 및 지정된 13개 무역항에 적용. 3시간 이내 도달 가능한 곳에 배치 가능. 외국적·특수선은 적용범위 추가 확인.',check:'직접 배치, 공동배치 또는 공단 위탁 확인. 공동배치 증빙: 목록·제원. 위탁 증빙: 양 당사자 성명/상호, 수탁기간, 통신방법. 시행령 별표 8의 기름회수능력 및 배치방법 확인.',pen:[crime('배치 의무 위반(미배치·미설치)','제128조제8호',2,2000),crime('입출항금지명령 또는 시설사용정지명령 위반','제128조제9호',2,2000)]},{id:'material',title:'방제자재·약제 비치',en:'Oil spill response materials and chemicals',basis:'해양환경관리법 제66조 · 시행규칙',source:'material',condition:'선박별 종류·수량·비치방법 및 간주 규정 확인 필요',check:'비치 목록과 실물, 보관상태 확인.',pen:[]},{id:'insurance',title:'유류오염 손해배상 보장계약',en:'Oil pollution liability insurance certificate',basis:'유류오염손해배상 보장법 제14조·제47조 등',source:'insurance',condition:'유조선과 일반선박의 별도 기준, 국적·항해 및 예외 검토',check:'계약·증명서의 유효성 및 보장범위 확인.',pen:[]}];
 function lookupRule(id){return rules.find(r=>r.id===id)||additionalRules.find(r=>r.id===id);}
 rowsFor=function(form){return form==='5'?form5:form4;};
 const oldFormStatus=formStatus;formStatus=function(row,s){if(row.kind==='cargo4'){if(!s.type||s.type==='unknown')return 'review';return ['oil','chemical'].includes(s.type)?'yes':s.nls==='yes'?'review':'no';}if(row.id==='f4-fuel'||row.id==='f5-fuel'||row.id==='f4-waste'||row.id==='f5-waste'){return 'review';}return oldFormStatus(row,s);};
+
+// v3.1: Article 67 threshold and Article 54 geographic applicability.
+function responseStatus(s){
+ const g=Number(s.gt);
+ if(s.gt===''||s.gt==null||!Number.isFinite(g)||g<=0||!['oil','cargo','container','passenger','fishing','tug','barge','chemical'].includes(s.type))return 'review';
+ if(g<(s.type==='oil'?500:10000))return 'no';
+ if(s.flag!=='kr'||s.responseArea!=='yes'&&s.responseArea!=='no')return 'review';
+ return s.responseArea==='yes'?'yes':'no';
+}
+const previousResponseStatus=formStatus;
+formStatus=function(row,s){return row.id==='f4-response'?responseStatus(s):previousResponseStatus(row,s);};
