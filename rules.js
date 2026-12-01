@@ -1,5 +1,5 @@
 /* Source-reviewed subset, not an official legal determination. */
-const RULE_VERSION='2026-12-02.3';
+const RULE_VERSION='2026-12-02.5.0';
 const LINKS={law:'https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283747',rule:'https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=287033',decree:'https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=287499',fine:'https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=157011667&gubun=',records:'https://law.go.kr/LSW/lsLinkCommonInfo.do?lspttninfSeq=65860',plan:'https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=148373',manager:'https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=65864',penalty:'https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1030230231',admin:'https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029498103',amend:'https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=287033&viewCls=lsRvsDocInfoR'};
 const fine=(act,article,amount,cap=100)=>({act,article:'법 제132조'+article,kind:'과태료',amount,cap});
 const crime=(act,article,years,amount)=>({act,article:'법 '+article,kind:'형사벌',years,amount});
